@@ -314,6 +314,14 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
 .wa.show{opacity:1;transform:none;pointer-events:auto}
 .wa svg{width:28px;height:28px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Efeito de entrada ao rolar (mesmo da Alvéa) */
+@media (prefers-reduced-motion:no-preference){
+  .js-rv .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js-rv .rv.visto{opacity:1;transform:none}
+}
+
+#processo{margin:0 clamp(8px,1.6vw,24px);border-radius:clamp(24px,3vw,40px)}
 </style>
 </head>
 <body>
@@ -492,41 +500,6 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
   </div>
 </section>
 
-<section id="economia">
-  <div class="wrap">
-    <div class="head">
-      <h2>Quanto sua empresa gasta alugando sistemas?</h2>
-      <p class="intro">Some as mensalidades que você paga hoje em softwares e compare com ter um sistema próprio.</p>
-    </div>
-    <div class="calc">
-      <div class="in">
-        <label for="spend">Gasto mensal com sistemas</label>
-        <div class="val" id="spendOut">R$ 2.500 <small>/mês</small></div>
-        <input type="range" id="spend" min="500" max="15000" step="100" value="2500">
-        <div class="rl"><span>R$ 500</span><span>R$ 15.000</span></div>
-        <p class="hint">Inclua todas as assinaturas: gestão, CRM, agenda, estoque, financeiro e as licenças extras por usuário.</p>
-        <span class="lbl" id="perLbl">Comparar em</span>
-        <div class="seg" role="group" aria-labelledby="perLbl">
-          <button type="button" data-m="12" aria-pressed="false">12 meses</button>
-          <button type="button" data-m="24" aria-pressed="true">24 meses</button>
-          <button type="button" data-m="36" aria-pressed="false">36 meses</button>
-        </div>
-      </div>
-      <div class="out" aria-live="polite">
-        <span class="lbl" id="saveLabel">Economia em 24 meses</span>
-        <div class="saving" id="saveOut">R$ 23.880</div>
-        <div class="payback" id="payback">O investimento se paga em cerca de 3 meses.</div>
-        <div class="bars">
-          <div class="bar"><div class="r"><span>Mantendo os sistemas atuais</span><span id="curOut">R$ 60.000</span></div><div class="track"><div class="fill" id="curBar" style="width:100%"></div></div></div>
-          <div class="bar ours"><div class="r"><span>Sistema próprio Stack</span><span id="ourOut">R$ 36.120</span></div><div class="track"><div class="fill" id="ourBar" style="width:60%"></div></div></div>
-        </div>
-        <a class="btn btn-light" id="calcCta" href="#" target="_blank" rel="noopener">Quero uma proposta para esse cenário</a>
-        <p class="note">Simulação com investimento inicial de R$ 3.000 e suporte de R$ 1.380/mês. O valor final depende do escopo de cada projeto.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="empresa">
   <div class="wrap">
     <div class="about">
@@ -624,24 +597,22 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
   mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 
-  var INIT=3000,SUP=1380,months=24,r=document.getElementById('spend');
-  function calc(){
-    var v=+r.value,cur=v*months,ours=INIT+SUP*months,save=cur-ours,mx=Math.max(cur,ours);
-    r.style.setProperty('--p',((v-r.min)/(r.max-r.min)*100)+'%');
-    document.getElementById('spendOut').innerHTML=brl(v)+' <small>/mês</small>';
-    document.getElementById('saveLabel').textContent='Economia em '+months+' meses';
-    document.getElementById('curOut').textContent=brl(cur);
-    document.getElementById('ourOut').textContent=brl(ours);
-    document.getElementById('curBar').style.width=(cur/mx*100)+'%';
-    document.getElementById('ourBar').style.width=(ours/mx*100)+'%';
-    var pb=document.getElementById('payback');
-    if(save>0){document.getElementById('saveOut').textContent=brl(save);var m=Math.ceil(INIT/(v-SUP));pb.textContent='O investimento se paga em cerca de '+m+(m===1?' mês.':' meses.');}
-    else{document.getElementById('saveOut').textContent='R$ 0';pb.textContent='Nesse cenário, o ganho está em ter um sistema feito para a sua operação.';}
-    document.getElementById('calcCta').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Fiz a simulação no site: gasto '+brl(v)+'/mês com sistemas. Gostaria de uma proposta para um sistema próprio.');
-  }
-  r.addEventListener('input',calc);
-  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){months=+b.dataset.m;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()})});
-  calc();
+
+
+  // efeito de entrada ao rolar
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+    var els=[];
+    document.querySelectorAll('main section .wrap > *, footer .wrap > *').forEach(function(el){
+      var kids=[].slice.call(el.children),d=getComputedStyle(el).display;
+      if(kids.length>1&&/grid|flex/.test(d)&&!/^H\d$/.test(el.tagName))kids.forEach(function(k){els.push(k)});else els.push(el);
+    });
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+    document.documentElement.classList.add('js-rv');
+    var fim=function(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)els.forEach(function(el){el.classList.add('visto')})};
+    window.addEventListener('scroll',fim,{passive:true});
+  })();
 
   document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault();var f=e.target,first=null;
