@@ -1,8 +1,10 @@
+import { SYSTEM_OFFLINE } from './lib/offline';
 // No modo inline (sem worker BullMQ), agenda localmente os jobs recorrentes.
 // Em produção (QUEUE_DRIVER=bullmq) quem agenda é o worker (src/worker.ts).
 const g = globalThis as unknown as { __schedulers?: boolean };
 
-if ((process.env.QUEUE_DRIVER ?? 'inline') === 'inline' && process.env.APP_ENV !== 'test' && !g.__schedulers) {
+// Sistema fora do ar (src/lib/offline.ts): nenhuma rotina automática roda (follow-up, IA, envios).
+if (!SYSTEM_OFFLINE && (process.env.QUEUE_DRIVER ?? 'inline') === 'inline' && process.env.APP_ENV !== 'test' && !g.__schedulers) {
   g.__schedulers = true;
   const every = (name: Parameters<typeof import('./jobs/handlers').runJob>[0], ms: number, firstDelayMs = 20_000) => {
     const run = () => import('./jobs/handlers').then(({ runJob }) => runJob(name, {})).catch(() => undefined);
