@@ -322,6 +322,22 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
 }
 
 #processo{margin:0 clamp(8px,1.6vw,24px);border-radius:clamp(24px,3vw,40px)}
+
+#landing-pages{background:var(--white)}
+.lp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,28px)}
+.lp-card{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
+.lp-shot{display:block;margin-bottom:12px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.lp-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lp-card:hover .lp-shot img{transform:scale(1.04)}
+.lp-seg{font-size:.8rem;font-weight:600;color:var(--indigo)}
+.lp-card strong{font-size:1.3rem;font-weight:600;letter-spacing:-.01em}
+.lp-desc{color:var(--slate);line-height:1.55}
+.lp-go{margin-top:6px;font-weight:600;color:var(--indigo)}
+.lp-go span{display:inline-block;transition:transform .3s}
+.lp-card:hover .lp-go span{transform:translateX(4px)}
+@media (max-width:900px){.lp-grid{grid-template-columns:1fr;gap:40px}}
+
+footer{margin:8px;margin-top:12px;border-radius:clamp(24px,3vw,40px);overflow:hidden}
 </style>
 </head>
 <body>
@@ -332,7 +348,7 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
     <ul id="menu">
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#produtos">Produtos</a></li>
-      <li><a href="#processo">Como trabalhamos</a></li>
+      <li><a href="#landing-pages">Landing pages</a></li><li><a href="#processo">Como trabalhamos</a></li>
       <li><a href="#empresa">Empresa</a></li>
       <li><a href="#perguntas">Dúvidas</a></li>
     </ul>
@@ -485,6 +501,45 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
   </div>
 </section>
 
+<section id="landing-pages">
+  <div class="wrap">
+    <div class="head">
+      <h2>Landing pages que vendem.</h2>
+      <p class="intro">Páginas criadas pela Stack para empresas de segmentos diferentes. Abra cada uma e navegue como um cliente.</p>
+    </div>
+    <div class="lp-grid">
+      <a class="lp-card" href="demo/lp-alvea/index.html" target="_blank" rel="noopener">
+        <span class="lp-shot"><img src="demo/lp-alvea-preview.jpg" alt="Prévia da página Alvéa Odontologia" loading="lazy" width="1200" height="750"></span>
+        <span class="lp-seg">Clínica odontológica</span>
+        <strong>Alvéa Odontologia</strong>
+        <span class="lp-desc">Quiz de tratamento, equipe de especialistas e agendamento de avaliação.</span>
+        <span class="lp-go">Abrir página <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lp-card" href="demo/lp-casa-norte/index.html" target="_blank" rel="noopener">
+        <span class="lp-shot"><img src="demo/lp-casa-norte-preview.jpg" alt="Prévia da página Casa Norte Imóveis" loading="lazy" width="1200" height="750"></span>
+        <span class="lp-seg">Imobiliária</span>
+        <strong>Casa Norte Imóveis</strong>
+        <span class="lp-desc">Vitrine de imóveis com busca e contato direto com o corretor.</span>
+        <span class="lp-go">Abrir página <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lp-card" href="demo/lp-flowhub/index.html" target="_blank" rel="noopener">
+        <span class="lp-shot"><img src="demo/lp-flowhub-preview.jpg" alt="Prévia da página FlowHub" loading="lazy" width="1200" height="750"></span>
+        <span class="lp-seg">Software para equipes</span>
+        <strong>FlowHub</strong>
+        <span class="lp-desc">Página de produto com integrações, recursos e perguntas frequentes.</span>
+        <span class="lp-go">Abrir página <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lp-card" href="demo/lp-ginga/index.html" target="_blank" rel="noopener">
+        <span class="lp-shot"><img src="demo/lp-ginga-preview.jpg" alt="Prévia da página Ginga Games" loading="lazy" width="1200" height="750"></span>
+        <span class="lp-seg">Jogos online</span>
+        <strong>Ginga Games</strong>
+        <span class="lp-desc">Plataforma de jogos de habilidade, com torneios e cadastro gratuito.</span>
+        <span class="lp-go">Abrir página <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="processo">
   <div class="wrap">
     <div class="head">
@@ -575,7 +630,7 @@ footer{background:var(--indigo-deep);color:var(--lav);padding:64px 0 40px;font-s
   <div class="wrap">
     <div class="foot">
       <div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUyLjAgMjM1LjAgNTYxLjAgMTE0LjAiIHdpZHRoPSI1NjEuMCIgaGVpZ2h0PSIxMTQuMCI+PGcgZmlsbD0iI2ZmZmZmZiIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNIDE3NSAyMzYgTCAxNzEgMjM4IEwgMTY3IDI0MyBMIDE2NyAyNjIgTCAyMDEgMjYyIEwgMjAzIDI2NSBMIDIwMyAzNDkgTCAyMjkgMzQ5IEwgMjMwIDI2NCBMIDIzMiAyNjIgTCAyNjcgMjYyIEwgMjY3IDI0MyBMIDI2MiAyMzYgWiIvPjxwYXRoIGQ9Ik0gNjMgMjQzIEwgNTUgMjUzIEwgNTIgMjYzIEwgNTMgMjgxIEwgNTYgMjg4IEwgNjIgMjk1IEwgNzAgMzAwIEwgNzggMzAyIEwgMTI5IDMwMiBMIDEzNiAzMDYgTCAxMzggMzE0IEwgMTM1IDMxOSBMIDEyOCAzMjIgTCA1NCAzMjIgTCA1MyAzNDkgTCAxMzEgMzQ5IEwgMTM4IDM0OCBMIDE0OSAzNDMgTCAxNTcgMzM1IEwgMTYyIDMyMSBMIDE2MSAzMDIgTCAxNTUgMjkxIEwgMTQ2IDI4NCBMIDEzNSAyODEgTCA4NCAyODEgTCA3OSAyNzggTCA3NyAyNzAgTCA4MSAyNjQgTCA4NyAyNjIgTCAxNTAgMjYyIEwgMTU2IDI1NSBMIDE1NSAyNDAgTCAxNTAgMjM2IEwgODAgMjM2IEwgNzIgMjM4IFoiLz48cGF0aCBkPSJNIDQ5OSAyMzYgTCA0OTkgMzQ5IEwgNTI1IDM0OSBMIDUyNiAyOTQgTCA1MzkgMzA2IEwgNTc3IDM0OSBMIDYwOCAzNDkgTCA2MTMgMzQ1IEwgNTU3IDI5MCBMIDU1NyAyODggTCA2MTEgMjM2IEwgNTc1IDIzNiBMIDUyNyAyODggTCA1MjUgMjg3IEwgNTI1IDIzNiBaIi8+PHBhdGggZD0iTSA0ODUgMjM2IEwgNDMwIDIzNiBMIDQxOSAyMzkgTCA0MDcgMjQ1IEwgMzk3IDI1NSBMIDM4OCAyNzIgTCAzODUgMjg2IEwgMzg1IDI5NiBMIDM4OSAzMTUgTCAzOTYgMzI4IEwgNDA2IDMzOCBMIDQyMCAzNDYgTCA0MzUgMzQ5IEwgNDg1IDM0OSBMIDQ4NiAzMjggTCA0ODQgMzIyIEwgNDMxIDMyMSBMIDQyNCAzMTggTCA0MTYgMzEwIEwgNDEyIDMwMCBMIDQxMiAyODUgTCA0MTQgMjc4IEwgNDE4IDI3MiBMIDQyNSAyNjYgTCA0MzcgMjYyIEwgNDg0IDI2MiBMIDQ4NiAyNTggWiIvPjxwYXRoIGQ9Ik0gMjUwIDM0OSBMIDI3OCAzNDkgTCAyODAgMzQ3IEwgMzE5IDI3MyBMIDMyMSAyNzMgTCAzMjQgMjc3IEwgMzI4IDI4NyBMIDM2MSAzNDkgTCAzODkgMzQ5IEwgMzg5IDM0NyBMIDMzNyAyNDQgTCAzMzIgMjM4IEwgMzI4IDIzNiBMIDMxNSAyMzUgTCAzMTAgMjM3IEwgMzAzIDI0NCBaIi8+PC9nPjwvc3ZnPgo=" alt="Stack Solution" width="109" height="22"><p style="max-width:36ch">Software e aplicativos sob medida para empresas, com treinamento e suporte inclusos.</p></div>
-      <div><h4>Navegação</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#processo">Como trabalhamos</a></li><li><a href="#empresa">Empresa</a></li></ul></div>
+      <div><h4>Navegação</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#landing-pages">Landing pages</a></li><li><a href="#processo">Como trabalhamos</a></li><li><a href="#empresa">Empresa</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/551151043609" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:stacksolutionscorp@gmail.com">E-mail</a></li><li><a href="https://www.instagram.com/stack_solution/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> Stack Solution. Todos os direitos reservados.</span><span>Atendimento no Brasil e no exterior</span></div>

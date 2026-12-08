@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ginga Games — jogos de habilidade online</title>
+<meta name="description" content="Sinuca, bilhar, xadrez, damas, poker, gamão e dominó online, sempre um contra um. Sem banca, sem sorte: quem joga melhor, vence.">
+<meta name="theme-color" content="#06140F">
+<meta property="og:title" content="Ginga Games — jogos de habilidade online">
+<meta property="og:description" content="O bar fechou? A mesa continua aberta. Jogos de habilidade um contra um.">
+<meta property="og:image" content="img/banner-1-sinuca.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06140F}
+a{color:#FFC21A}a:hover{color:#F4EFE3}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+</style>
+
+<style>
+html{scroll-behavior:smooth}
+.filtro{min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;background:transparent;color:rgba(244,239,227,.82)}
+.filtro[aria-pressed="true"]{background:#F4EFE3;color:#08241C}
+@media (max-width:640px){h1{font-size:46px!important}h2{font-size:36px!important}}
+</style>
+
+<style id="acabamento">
+/* ===== Camada de acabamento: tipografia, superfícies, estados e movimento ===== */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:#FFC21A;color:#141414}
+:focus-visible{outline:2px solid #FFC21A;outline-offset:3px;border-radius:8px}
+.pular{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:999px;background:#FFC21A;color:#141414!important;font:700 15px Archivo,sans-serif;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px}
+
+/* Grão fino por cima de tudo: tira o aspecto chapado das áreas de cor lisa */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Cabeçalho acompanha a rolagem, com vidro fosco (clip no lugar de hidden: hidden desliga o sticky) */
+body>div[style*="overflow-x: hidden"]{overflow-x:clip!important}
+header{position:sticky;top:0;z-index:60;background:rgba(8,36,28,.78)!important;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);transition:box-shadow .3s,background .3s}
+header.rolou{background:rgba(6,20,15,.86)!important;box-shadow:0 1px 0 rgba(201,162,75,.22),0 16px 40px -18px rgba(0,0,0,.8)}
+section[id]{scroll-margin-top:96px}
+header nav a{position:relative;transition:color .2s,background .2s}
+header nav a:hover{background:rgba(244,239,227,.07);color:#F4EFE3}
+/* Barra de progresso de leitura (navegadores com animação por rolagem) */
+@supports (animation-timeline:scroll()){
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#C9A24B,#FFC21A);transform-origin:0 50%;animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* Botões: resposta ao passar o mouse e ao clicar */
+a[style*="border-radius: 999px"],button{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background-color .22s,border-color .22s,filter .22s}
+a[style*="background: #FFC21A"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(160,110,0,.35),0 10px 26px -10px rgba(255,194,26,.55)}
+a[style*="background: #FFC21A"]:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,110,0,.35),0 18px 36px -12px rgba(255,194,26,.7)}
+a[style*="border: 1px solid"][style*="border-radius: 999px"]:hover{border-color:#FFC21A!important;background:rgba(255,194,26,.08)!important;color:#F4EFE3;transform:translateY(-2px)}
+a[style*="background: #F4EFE3"]:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(244,239,227,.5)}
+a[style*="border-radius: 999px"]:active,button:active{transform:translateY(0) scale(.97)!important}
+a[style*="color: #FFC21A"][style*="font-weight: 600"]{transition:letter-spacing .25s,color .2s}
+a[style*="color: #FFC21A"][style*="font-weight: 600"]:hover{letter-spacing:.02em}
+.filtro{transition:background-color .2s,color .2s}
+.filtro:hover:not([aria-pressed="true"]){background:rgba(244,239,227,.08)}
+
+/* Cards com foto: sobem, a foto aproxima e ganha um friso dourado */
+article{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:inset 0 0 0 1px rgba(244,239,227,.06)}
+article img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+article:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(201,162,75,.55),0 30px 50px -24px rgba(0,0,0,.85)}
+article:hover img{transform:scale(1.06)}
+article[data-status="embreve"] img{filter:saturate(.75) brightness(.9)}
+
+/* Blocos de seção: luz ambiente e friso, em vez de cor lisa */
+#como-funciona,#jogo-justo,#duvidas,footer{background:radial-gradient(60% 80% at 12% 0%,rgba(31,178,119,.10),transparent 60%),radial-gradient(50% 70% at 100% 100%,rgba(201,162,75,.10),transparent 60%),#08241C!important;box-shadow:inset 0 0 0 1px rgba(244,239,227,.06)}
+#como-funciona li{transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .35s,box-shadow .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+#como-funciona li:hover{transform:translateY(-4px);background:#114636!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 40px -24px rgba(0,0,0,.8)}
+#topo{box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+#topo h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+#criar-conta img{animation:respira 24s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+/* Perguntas: o + gira e a resposta abre com suavidade */
+summary{transition:color .2s}
+summary:hover{color:#FFC21A}
+summary span{transition:transform .3s cubic-bezier(.2,.8,.2,1);display:inline-block;font-size:26px;line-height:1;font-weight:300}
+details[open] summary span{transform:rotate(45deg)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}
+details[open]::details-content{block-size:auto}
+:root{interpolate-size:allow-keywords}
+
+/* Entrada em cascata ao rolar (só com JavaScript e sem "reduzir movimento") */
+.js .rv{opacity:0;translate:0 26px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;translate:none}
+
+/* Celular: menu numa linha deslizável e botão de jogar sempre à mão */
+.cta-fixo{display:none}
+@media (max-width:760px){
+  header>div{padding:10px 16px!important;gap:10px 12px!important}
+  header nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 12px;width:calc(100% + 32px)}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{white-space:nowrap;padding:8px 12px!important}
+  header a[style*="min-height: 44px"]{min-height:40px!important;padding:0 14px!important;font-size:14px!important}
+  header a[data-jogo][style*="border: 1px solid"]{display:none!important}
+  header svg{width:32px;height:32px}
+  header a[href="#topo"] span span:first-child{font-size:21px!important}
+  .cta-fixo{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;
+    background:rgba(6,20,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,162,75,.45);box-shadow:0 18px 40px -10px rgba(0,0,0,.8);
+    font:600 14px Archivo,sans-serif;color:#F4EFE3;translate:0 140%;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+  .cta-fixo.on{translate:none}
+  .cta-fixo a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFC21A;color:#141414;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+  footer{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;translate:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#jogos">Pular para os jogos</a>
+
+
+<div style="font-family: Archivo, sans-serif; color: #F4EFE3; background: #06140F; overflow-x: hidden;">
+
+<!-- BARRA SUPERIOR -->
+<div style="background: #030B08; border-bottom: 1px solid rgba(244,239,227,0.08);">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: rgba(244,239,227,0.75);">
+    <span style="display: flex; align-items: center; gap: 8px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(244,239,227,0.6); font-size: 8px; font-weight: 700; color: #F4EFE3;">18+</span>Jogue com responsabilidade</span>
+    <nav aria-label="Ajuda" style="display: flex; gap: 20px;">
+      <a href="#jogo-justo" style="color: rgba(244,239,227,0.75); text-decoration: none;">Jogo justo</a>
+      <a href="#duvidas" style="color: rgba(244,239,227,0.75); text-decoration: none;">Ajuda</a>
+      <a href="#app" style="color: rgba(244,239,227,0.75); text-decoration: none;">Baixar o app</a>
+    </nav>
+  </div>
+</div>
+
+<!-- CABEÇALHO -->
+<header style="background: #08241C; border-bottom: 1px solid rgba(244,239,227,0.08);">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;">
+    <a href="#topo" aria-label="Ginga Games, início" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F4EFE3;">
+      <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><path d="M72.78 20.84 A37 37 0 1 0 87 50" fill="none" stroke="#F4EFE3" stroke-width="14"></path><circle cx="63" cy="50" r="11" fill="#C9A24B"></circle><circle cx="59.6" cy="46.4" r="3" fill="#F4EFE3" fill-opacity="0.85"></circle></svg>
+      <span style="display: flex; flex-direction: column; line-height: 1;"><span style="font-stretch: 125%; font-weight: 800; font-size: 26px; letter-spacing: -0.02em;">GINGA</span><span style="font-stretch: 125%; font-weight: 600; font-size: 7px; letter-spacing: 0.62em; color: #C9A24B; margin-top: 5px;">GAMES</span></span>
+    </a>
+    <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; font-weight: 500;">
+      <a href="#jogos" style="padding: 10px 14px; border-radius: 999px; color: #F4EFE3; text-decoration: none;">Jogos</a>
+      <a href="#destaques" style="padding: 10px 14px; border-radius: 999px; color: #F4EFE3; text-decoration: none;">Destaques</a>
+      <a href="#torneios" style="padding: 10px 14px; border-radius: 999px; color: #F4EFE3; text-decoration: none;">Torneios</a>
+      <a href="#como-funciona" style="padding: 10px 14px; border-radius: 999px; color: #F4EFE3; text-decoration: none;">Como jogar</a>
+      <a href="#app" style="padding: 10px 14px; border-radius: 999px; color: #F4EFE3; text-decoration: none;">App</a>
+    </nav>
+    <div style="display: flex; gap: 10px;">
+      <a href="#criar-conta" data-jogo style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 15px; font-weight: 600;">Entrar</a>
+      <a href="#criar-conta" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 15px; font-weight: 700;" data-jogo>Criar conta grátis</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="topo" aria-roledescription="carrossel" aria-label="Destaques da Ginga" style="position: relative; min-height: 700px; margin: 16px 16px 0; border-radius: 36px; display: flex; align-items: flex-end; overflow: hidden; background: #08241C;">
+  
+    <div class="hbg" aria-hidden="false" style="position:absolute;inset:0;transition:opacity 900ms ease;opacity:1">
+      <img src="img/banner-1-sinuca.jpg" alt="Amigos torcendo durante uma partida de sinuca num boteco" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:transform 7000ms ease-out;transform:scale(1)">
+    </div>
+  
+    <div class="hbg" aria-hidden="true" style="position:absolute;inset:0;transition:opacity 900ms ease;opacity:0">
+      <img src="img/banner-2-xadrez.jpg" alt="Partida de xadrez numa praça ao pôr do sol" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:transform 7000ms ease-out;transform:scale(1)">
+    </div>
+  
+    <div class="hbg" aria-hidden="true" style="position:absolute;inset:0;transition:opacity 900ms ease;opacity:0">
+      <img src="img/banner-3-bilhar.jpg" alt="Jogadora concentrada numa tacada de bilhar diante do público" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:transform 7000ms ease-out;transform:scale(1)">
+    </div>
+  
+    <div class="hbg" aria-hidden="true" style="position:absolute;inset:0;transition:opacity 900ms ease;opacity:0">
+      <img src="img/banner-4-amigos.jpg" alt="Amigos comemorando uma partida online no celular" style="width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:transform 7000ms ease-out;transform:scale(1)">
+    </div>
+  
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,20,15,0.95) 0%, rgba(6,20,15,0.78) 34%, rgba(6,20,15,0.12) 62%, rgba(6,20,15,0) 100%);"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, #06140F 0%, rgba(6,20,15,0) 100%);"></div>
+  <div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 96px 24px 40px;">
+    <div style="display: grid; max-width: 620px;">
+      
+        <div class="htx" aria-hidden="false" style="grid-area:1/1;transition:opacity 700ms ease,transform 700ms ease;">
+          <h1 style="margin: 0; font-weight: 250; font-size: 72px; line-height: 1; letter-spacing: -0.04em; ">O bar fechou?<br>A mesa continua aberta.</h1>
+          <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; font-weight: 300; color: rgba(244,239,227,0.9);">Sinuca, bilhar, xadrez, damas, poker, gamão e dominó, sempre um contra um. Sem banca, sem sorte. <strong style="font-weight: 600; color: #FFC21A;">Quem joga melhor, vence.</strong></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px;">
+            <a href="#criar-conta" data-jogo tabindex="0" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 18px; font-weight: 700;">Jogar grátis no navegador</a>
+            <a href="#app" tabindex="0" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: rgba(244,239,227,0.1); border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 17px; font-weight: 600;">Baixar o app</a>
+          </div>
+        </div>
+      
+        <div class="htx" aria-hidden="true" style="grid-area:1/1;transition:opacity 700ms ease,transform 700ms ease;opacity:0;transform:translateY(14px);visibility:hidden">
+          <h1 style="margin: 0; font-weight: 250; font-size: 72px; line-height: 1; letter-spacing: -0.04em; ">Na praça ou no app,<br>a jogada fala por você.</h1>
+          <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; font-weight: 300; color: rgba(244,239,227,0.9);">Partidas rápidas, clássicas e ligas semanais grátis. O matchmaking encontra um rival do seu nível. <strong style="font-weight: 600; color: #FFC21A;">Quem joga melhor, vence.</strong></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px;">
+            <a href="#jogos" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 18px; font-weight: 700;">Jogar xadrez agora</a>
+            <a href="#destaques" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: rgba(244,239,227,0.1); border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 17px; font-weight: 600;">Ver a liga semanal</a>
+          </div>
+        </div>
+      
+        <div class="htx" aria-hidden="true" style="grid-area:1/1;transition:opacity 700ms ease,transform 700ms ease;opacity:0;transform:translateY(14px);visibility:hidden">
+          <h1 style="margin: 0; font-weight: 250; font-size: 72px; line-height: 1; letter-spacing: -0.04em; ">Prêmio definido antes.<br>Vitória decidida na mesa.</h1>
+          <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; font-weight: 300; color: rgba(244,239,227,0.9);">Torneios de sinuca, bilhar e xadrez. Você conhece o formato e o prêmio antes de se inscrever. Só para maiores de 18. <strong style="font-weight: 600; color: #FFC21A;">Quem joga melhor, vence.</strong></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px;">
+            <a href="#torneios" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 18px; font-weight: 700;">Ver torneios</a>
+            <a href="#como-funciona" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: rgba(244,239,227,0.1); border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 17px; font-weight: 600;">Como funciona</a>
+          </div>
+        </div>
+      
+        <div class="htx" aria-hidden="true" style="grid-area:1/1;transition:opacity 700ms ease,transform 700ms ease;opacity:0;transform:translateY(14px);visibility:hidden">
+          <h1 style="margin: 0; font-weight: 250; font-size: 72px; line-height: 1; letter-spacing: -0.04em; ">Chama a galera<br>pra mesa.</h1>
+          <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; font-weight: 300; color: rgba(244,239,227,0.9);">Desafie quem você conhece com um link e jogue partidas particulares, do sofá ou de qualquer lugar. <strong style="font-weight: 600; color: #FFC21A;">Quem joga melhor, vence.</strong></p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px;">
+            <a href="#criar-conta" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 18px; font-weight: 700;">Criar um desafio</a>
+            <a href="#app" tabindex="-1" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: rgba(244,239,227,0.1); border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 17px; font-weight: 600;">Baixar o app</a>
+          </div>
+        </div>
+      
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px;">
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: rgba(244,239,227,0.85);">
+        <li style="display: flex; align-items: center; gap: 8px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #F4EFE3; color: #08241C; font-size: 13px; font-weight: 700;">1</span>Baixe ou abra no navegador</li>
+        <li style="display: flex; align-items: center; gap: 8px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #F4EFE3; color: #08241C; font-size: 13px; font-weight: 700;">2</span>Crie sua conta</li>
+        <li style="display: flex; align-items: center; gap: 8px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #F4EFE3; color: #08241C; font-size: 13px; font-weight: 700;">3</span>Escolha sua mesa</li>
+      </ol>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button type="button" aria-label="Banner anterior" id="hprev" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(244,239,227,0.4); background: rgba(6,20,15,0.5); color: #F4EFE3; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          
+            <button type="button" class="hdot" data-i="0" aria-label="Mostrar banner 1 de 4" aria-current="true" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer;"><span style="display:block;height:8px;border-radius:999px;transition:width 300ms ease,background 300ms ease;width:32px;background:#FFC21A"></span></button>
+          
+            <button type="button" class="hdot" data-i="1" aria-label="Mostrar banner 2 de 4" aria-current="false" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer;"><span style="display:block;height:8px;border-radius:999px;transition:width 300ms ease,background 300ms ease;width:8px;background:rgba(244,239,227,0.5)"></span></button>
+          
+            <button type="button" class="hdot" data-i="2" aria-label="Mostrar banner 3 de 4" aria-current="false" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer;"><span style="display:block;height:8px;border-radius:999px;transition:width 300ms ease,background 300ms ease;width:8px;background:rgba(244,239,227,0.5)"></span></button>
+          
+            <button type="button" class="hdot" data-i="3" aria-label="Mostrar banner 4 de 4" aria-current="false" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer;"><span style="display:block;height:8px;border-radius:999px;transition:width 300ms ease,background 300ms ease;width:8px;background:rgba(244,239,227,0.5)"></span></button>
+          
+        </div>
+        <button type="button" aria-label="Próximo banner" id="hnext" style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(244,239,227,0.4); background: rgba(6,20,15,0.5); color: #F4EFE3; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA DE CONFIANÇA -->
+<div style="background: #06140F;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 24px; background: #0B2A20;"><span aria-hidden="true" style="flex: none; width: 10px; height: 36px; border-radius: 4px; background: #1FB277;"></span><span style="font-size: 15px; line-height: 1.35;"><strong style="font-weight: 600;">Sempre um contra um</strong><br><span style="color: rgba(244,239,227,0.7);">A plataforma nunca joga contra você</span></span></div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 24px; background: #0B2A20;"><span aria-hidden="true" style="flex: none; width: 10px; height: 36px; border-radius: 4px; background: #FFC21A;"></span><span style="font-size: 15px; line-height: 1.35;"><strong style="font-weight: 600;">Grátis para jogar</strong><br><span style="color: rgba(244,239,227,0.7);">Em todas as sete mesas</span></span></div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 24px; background: #0B2A20;"><span aria-hidden="true" style="flex: none; width: 10px; height: 36px; border-radius: 4px; background: #1F5FC4;"></span><span style="font-size: 15px; line-height: 1.35;"><strong style="font-weight: 600;">Rival no seu nível</strong><br><span style="color: rgba(244,239,227,0.7);">Matchmaking por ranking</span></span></div>
+    <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 24px; background: #0B2A20;"><span aria-hidden="true" style="flex: none; width: 10px; height: 36px; border-radius: 4px; background: #FF7A2F;"></span><span style="font-size: 15px; line-height: 1.35;"><strong style="font-weight: 600;">Torneios 18+</strong><br><span style="color: rgba(244,239,227,0.7);">Com identidade verificada</span></span></div>
+  </div>
+</div>
+
+<!-- JOGOS -->
+<section id="jogos" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;">
+    <div>
+      <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Os jogos</p>
+      <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Escolha sua mesa</h2>
+    </div>
+    <div role="group" aria-label="Filtrar jogos" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: 999px; background: #0B2A20;">
+      <button type="button" class="filtro" data-f="todos" aria-pressed="true">Todos</button>
+<button type="button" class="filtro" data-f="disponiveis" aria-pressed="false">Disponíveis</button>
+<button type="button" class="filtro" data-f="embreve" aria-pressed="false">Em breve</button>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 36px;">
+    
+      <article data-status="disponiveis" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-sinuca.jpg" alt="Partida de sinuca num boteco" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1FB277; color: #08241C;">Disponível</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Sinuca</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Sinuca brasileira e pool de bola 8 e bola 9.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; background: #FFC21A; color: #141414;">Jogar agora</a>
+        </div>
+      </article>
+    
+
+      <article data-status="disponiveis" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-bilhar.jpg" alt="Jogadora de bilhar mirando a tacada" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1FB277; color: #08241C;">Disponível</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Bilhar</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Carambola: três bolas, sem caçapas.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; background: #FFC21A; color: #141414;">Jogar agora</a>
+        </div>
+      </article>
+    
+
+      <article data-status="disponiveis" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-xadrez.jpg" alt="Xadrez numa praça" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1FB277; color: #08241C;">Disponível</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Xadrez</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Partidas rápidas, clássicas e ligas.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; background: #FFC21A; color: #141414;">Jogar agora</a>
+        </div>
+      </article>
+    
+
+      <article data-status="disponiveis" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-damas.jpg" alt="Partida de damas na varanda" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1FB277; color: #08241C;">Disponível</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Damas</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Damas brasileiras e internacionais.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; background: #FFC21A; color: #141414;">Jogar agora</a>
+        </div>
+      </article>
+    
+
+      <article data-status="disponiveis" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-poker.jpg" alt="Ás e rei de copas na mão de um jogador" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1FB277; color: #08241C;">Disponível</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Poker</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Texas Hold’em em torneios com prêmio definido antes.</p>
+          <a href="#criar-conta" data-jogo style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; background: #FFC21A; color: #141414;">Jogar agora</a>
+        </div>
+      </article>
+    
+
+      <article data-status="embreve" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-gamao.jpg" alt="Partida de gamão num café" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1F5FC4; color: #F4EFE3;">Em breve</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Gamão</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Gamão clássico, um contra um.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; border: 1px solid rgba(244,239,227,0.5); color: #F4EFE3;">Avise-me</a>
+        </div>
+      </article>
+    
+
+      <article data-status="embreve" style="position: relative; border-radius: 28px; overflow: hidden; background: #0B2A20; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end;">
+        <img src="img/foto-domino.jpg" alt="Dominó na calçada" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,20,15,0.97) 0%, rgba(6,20,15,0.6) 38%, rgba(6,20,15,0) 65%);"></div>
+        <span style="position: absolute; top: 16px; left: 16px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #1F5FC4; color: #F4EFE3;">Em breve</span>
+        <div style="position: relative; padding: 22px; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 30px; font-weight: 300; letter-spacing: -0.02em;">Dominó</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.45; color: rgba(244,239,227,0.82);">Dominó de bar, em dupla ou um contra um.</p>
+          <a href="#criar-conta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 700; border: 1px solid rgba(244,239,227,0.5); color: #F4EFE3;">Avise-me</a>
+        </div>
+      </article>
+    
+  </div>
+</section>
+
+<!-- DESTAQUES -->
+<section id="destaques" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 40px;">
+  <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Destaques da semana</p>
+  <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Na mesa esta semana</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 36px;">
+    <article style="border-radius: 28px; overflow: hidden; background: #0B2A20; display: flex; flex-direction: column;">
+      <img src="img/foto-bilhar.jpg" alt="Jogadora acertando uma tacada de bilhar" style="width: 100%; height: 230px; object-fit: cover; object-position: center 40%;">
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
+        <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FFC21A; color: #141414; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Torneio</span>
+        <h3 style="margin: 0; font-size: 24px; font-weight: 300; letter-spacing: -0.02em;">Sábado de bilhar valendo ranking</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(244,239,227,0.78);">Mata-mata com 32 jogadores. Prêmio definido antes da primeira partida.</p>
+        <a href="#torneios" style="margin-top: auto; padding-top: 10px; color: #FFC21A; font-size: 15px; font-weight: 600; text-decoration: none;">Ver detalhes →</a>
+      </div>
+    </article>
+    <article style="border-radius: 28px; overflow: hidden; background: #0B2A20; display: flex; flex-direction: column;">
+      <img src="img/foto-xadrez.jpg" alt="Partida de xadrez numa praça" style="width: 100%; height: 230px; object-fit: cover; object-position: center 45%;">
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
+        <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1FB277; color: #08241C; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Liga grátis</span>
+        <h3 style="margin: 0; font-size: 24px; font-weight: 300; letter-spacing: -0.02em;">Liga semanal de xadrez rápido</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(244,239,227,0.78);">Sete rodadas no sistema suíço. Suba no ranking sem pagar nada.</p>
+        <a href="#torneios" style="margin-top: auto; padding-top: 10px; color: #FFC21A; font-size: 15px; font-weight: 600; text-decoration: none;">Participar →</a>
+      </div>
+    </article>
+    <article style="border-radius: 28px; overflow: hidden; background: #0B2A20; display: flex; flex-direction: column;">
+      <img src="img/foto-amigas.jpg" alt="Amigas comemorando uma partida online no celular" style="width: 100%; height: 230px; object-fit: cover; object-position: center 35%;">
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1;">
+        <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #1F5FC4; color: #F4EFE3; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">Com amigos</span>
+        <h3 style="margin: 0; font-size: 24px; font-weight: 300; letter-spacing: -0.02em;">Desafie quem você conhece</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(244,239,227,0.78);">Mande um link e jogue uma partida particular. A revanche fica por sua conta.</p>
+        <a href="#criar-conta" style="margin-top: auto; padding-top: 10px; color: #FFC21A; font-size: 15px; font-weight: 600; text-decoration: none;">Criar desafio →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- MOSAICO / MANIFESTO -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); grid-auto-rows: 300px; gap: 14px;">
+    <div style="grid-row: span 2; border-radius: 28px; background: #1F5FC4; padding: 36px; display: flex; flex-direction: column; justify-content: space-between;">
+      <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #FFC21A;">O espírito do salão</p>
+      <p style="margin: 0; font-size: 34px; font-weight: 250; line-height: 1.15; letter-spacing: -0.03em;">No salão, ninguém pergunta de onde você veio. Tem você, o adversário e a mesa.</p>
+      <p style="margin: 0; font-size: 20px; font-weight: 500; color: #FFC21A;">Quem joga melhor, vence.</p>
+    </div>
+    <img src="img/foto-domino.jpg" alt="Amigos jogando dominó na calçada ao pôr do sol" style="width: 100%; height: 100%; object-fit: cover; border-radius: 28px;">
+    <img src="img/foto-damas.jpg" alt="Senhor de chapéu comemorando um lance de damas na varanda" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; border-radius: 28px;">
+    <img src="img/foto-gamao.jpg" alt="Amigos rindo durante uma partida de gamão num café" style="width: 100%; height: 100%; object-fit: cover; object-position: center 45%; border-radius: 28px;">
+    <img src="img/foto-poker.jpg" alt="Mão segurando ás e rei de copas numa partida de poker" style="width: 100%; height: 100%; object-fit: cover; object-position: center 70%; border-radius: 28px;">
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" style="background: #08241C; margin: 0 16px; border-radius: 36px;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px;">
+    <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Como jogar</p>
+    <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Da conta à primeira tacada em três passos</h2>
+    <ol style="list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+      <li style="padding: 30px; border-radius: 28px; background: #0E3B2E;">
+        <span style="display: block; font-size: 56px; font-weight: 200; letter-spacing: -0.05em; line-height: 0.9; color: #1FB277;">01</span>
+        <h3 style="margin: 22px 0 8px; font-size: 22px; font-weight: 400;">Crie sua conta</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Grátis e em segundos. Para torneios pagos, verificamos sua identidade.</p>
+      </li>
+      <li style="padding: 30px; border-radius: 28px; background: #0E3B2E;">
+        <span style="display: block; font-size: 56px; font-weight: 200; letter-spacing: -0.05em; line-height: 0.9; color: #FFC21A;">02</span>
+        <h3 style="margin: 22px 0 8px; font-size: 22px; font-weight: 400;">Escolha sua mesa</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Treine de graça ou entre num torneio com prêmio definido antes.</p>
+      </li>
+      <li style="padding: 30px; border-radius: 28px; background: #0E3B2E;">
+        <span style="display: block; font-size: 56px; font-weight: 200; letter-spacing: -0.05em; line-height: 0.9; color: #FF7A2F;">03</span>
+        <h3 style="margin: 22px 0 8px; font-size: 22px; font-weight: 400;">Suba no ranking</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">O matchmaking coloca você contra quem joga no seu nível.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- TORNEIOS -->
+<section id="torneios" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;">
+    <div>
+      <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Torneios</p>
+      <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Prêmio definido antes.<br>Vitória decidida na mesa.</h2>
+    </div>
+    <a href="#criar-conta" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 16px; font-weight: 700;">Ver todos os torneios</a>
+  </div>
+  <div style="margin-top: 36px; border-radius: 28px; background: #0B2A20; padding: 8px 24px; overflow-x: auto;">
+    <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px;">
+      <thead>
+        <tr style="text-align: left; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A24B;">
+          <th style="font-weight: 600; padding: 18px 12px 14px 0;">Quando</th>
+          <th style="font-weight: 600; padding: 18px 12px 14px 0;">Mesa</th>
+          <th style="font-weight: 600; padding: 18px 12px 14px 0;">Formato</th>
+          <th style="font-weight: 600; padding: 18px 12px 14px 0;">Inscrição</th>
+          <th style="font-weight: 600; padding: 18px 0 14px 0;">Prêmio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top: 1px solid rgba(244,239,227,0.12);"><td style="padding: 18px 12px 18px 0;">[DIA] · 20h</td><td style="padding: 18px 12px 18px 0;">Sinuca bola 8</td><td style="padding: 18px 12px 18px 0; color: rgba(244,239,227,0.72);">Mata-mata · 64 jogadores</td><td style="padding: 18px 12px 18px 0;">[R$]</td><td style="padding: 18px 0; color: #FFC21A;">[R$]</td></tr>
+        <tr style="border-top: 1px solid rgba(244,239,227,0.12);"><td style="padding: 18px 12px 18px 0;">[DIA] · 19h</td><td style="padding: 18px 12px 18px 0;">Xadrez rápido</td><td style="padding: 18px 12px 18px 0; color: rgba(244,239,227,0.72);">Suíço · 7 rodadas</td><td style="padding: 18px 12px 18px 0;">Grátis</td><td style="padding: 18px 0; color: #FFC21A;">Pontos de ranking</td></tr>
+        <tr style="border-top: 1px solid rgba(244,239,227,0.12);"><td style="padding: 18px 12px 18px 0;">[DIA] · 21h</td><td style="padding: 18px 12px 18px 0;">Bilhar</td><td style="padding: 18px 12px 18px 0; color: rgba(244,239,227,0.72);">Mata-mata · 32 jogadores</td><td style="padding: 18px 12px 18px 0;">[R$]</td><td style="padding: 18px 0; color: #FFC21A;">[R$]</td></tr>
+        <tr style="border-top: 1px solid rgba(244,239,227,0.12);"><td style="padding: 18px 12px 18px 0;">[DIA] · 18h</td><td style="padding: 18px 12px 18px 0;">Damas</td><td style="padding: 18px 12px 18px 0; color: rgba(244,239,227,0.72);">Liga semanal</td><td style="padding: 18px 12px 18px 0;">Grátis</td><td style="padding: 18px 0; color: #FFC21A;">Pontos de ranking</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin: 14px 0 0; font-size: 13px; color: rgba(244,239,227,0.65);">Torneios pagos são exclusivos para maiores de 18 anos, com verificação de identidade.</p>
+</section>
+
+<!-- JOGO JUSTO -->
+<section id="jogo-justo" style="background: #08241C; margin: 0 16px; border-radius: 36px;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px;">
+    <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Proteção e jogo justo</p>
+    <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Clube, nunca cassino.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 48px;">
+      <div style="padding: 28px; border-radius: 28px; background: #0E3B2E;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 6h6zM18 7l-3 6h6z"></path></svg>
+        <h3 style="margin: 18px 0 8px; font-size: 20px; font-weight: 400;">Sem banca</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Ganhamos com uma taxa fixa de inscrição, nunca com o resultado.</p>
+      </div>
+      <div style="padding: 28px; border-radius: 28px; background: #0E3B2E;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        <h3 style="margin: 18px 0 8px; font-size: 20px; font-weight: 400;">Antifraude e anti-bot</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Monitoramos conluio, contas múltiplas e robôs em todas as mesas.</p>
+      </div>
+      <div style="padding: 28px; border-radius: 28px; background: #0E3B2E;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 13h3"></path></svg>
+        <h3 style="margin: 18px 0 8px; font-size: 20px; font-weight: 400;">Verificação 18+</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Torneios pagos só com identidade verificada antes da inscrição.</p>
+      </div>
+      <div style="padding: 28px; border-radius: 28px; background: #0E3B2E;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFC21A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <h3 style="margin: 18px 0 8px; font-size: 20px; font-weight: 400;">Limites que você controla</h3>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.78);">Defina limites de tempo e de gasto e faça uma pausa com um toque.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 64px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;">
+    <div>
+      <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Comunidade</p>
+      <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Siga a mesa no Instagram</h2>
+    </div>
+    <a href="#instagram" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 16px; font-weight: 600;">@gingagames</a>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 36px;">
+    <img src="img/post-sinuca.jpg" alt="Post da Ginga: O bar fechou? A mesa continua aberta." style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;">
+    <img src="img/post-domino.jpg" alt="Post da Ginga: Ginga é habilidade com estilo." style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;">
+    <img src="img/post-xadrez.jpg" alt="Post da Ginga: Na praça ou no app, a jogada fala por você." style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px;">
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 96px;">
+  <div style="border-radius: 36px; overflow: hidden; background: #0E3B2E; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1 1 440px; min-width: 0; padding: 56px 48px; display: flex; flex-direction: column; justify-content: center;">
+      <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">App Ginga</p>
+      <h2 style="margin: 0; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Leve o salão no bolso.</h2>
+      <p style="margin: 20px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; font-weight: 300; color: rgba(244,239,227,0.85);">Partida rápida no intervalo, revanche com os amigos e torneio no fim de semana. Sua conta e seu ranking vão junto.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px;">
+        <a href="#app" style="display: inline-flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 0 22px; border-radius: 999px; background: #F4EFE3; color: #141414; text-decoration: none;"><span style="font-size: 11px;">Baixar na</span><span style="font-size: 17px; font-weight: 700;">App Store</span></a>
+        <a href="#app" style="display: inline-flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 0 22px; border-radius: 999px; background: #F4EFE3; color: #141414; text-decoration: none;"><span style="font-size: 11px;">Disponível no</span><span style="font-size: 17px; font-weight: 700;">Google Play</span></a>
+        <a href="#criar-conta" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(244,239,227,0.4); color: #F4EFE3; text-decoration: none; font-size: 16px; font-weight: 600;" data-jogo>Jogar no navegador</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 380px; min-width: 0; min-height: 420px; position: relative;">
+      <img src="img/foto-amigas.jpg" alt="Amiga comemorando uma vitória no celular" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;">
+      <div style="position: absolute; left: 24px; bottom: 24px; padding: 16px 20px; border-radius: 24px; background: rgba(8,36,28,0.92); border: 1px solid rgba(201,162,75,0.5);">
+        <p style="margin: 0; font-size: 22px; font-weight: 300; color: #FFC21A;">Mandou bem.</p>
+        <p style="margin: 4px 0 0; font-size: 13px; color: rgba(244,239,227,0.85);">Essa tacada foi de mestre. Revanche?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section id="duvidas" style="background: #08241C; margin: 0 16px; border-radius: 36px;">
+  <div style="max-width: 900px; margin: 0 auto; padding: 96px 24px;">
+    <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: #C9A24B;">Dúvidas</p>
+    <h2 style="margin: 0 0 40px; font-weight: 250; font-size: 48px; line-height: 1.04; letter-spacing: -0.035em;">Perguntas frequentes</h2>
+    <details style="border-top: 1px solid rgba(244,239,227,0.15); padding: 22px 0;">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 400;">A Ginga é um site de apostas?<span aria-hidden="true" style="color: #FFC21A;">+</span></summary>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: rgba(244,239,227,0.78);">Não. É uma plataforma de jogos de habilidade: você joga contra outra pessoa e o resultado depende de como cada um joga. A plataforma nunca participa da partida.</p>
+    </details>
+    <details style="border-top: 1px solid rgba(244,239,227,0.15); padding: 22px 0;">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 400;">Como a Ginga ganha dinheiro?<span aria-hidden="true" style="color: #FFC21A;">+</span></summary>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: rgba(244,239,227,0.78);">Com uma taxa fixa de inscrição nos torneios pagos. Nunca com o resultado das partidas.</p>
+    </details>
+    <details style="border-top: 1px solid rgba(244,239,227,0.15); padding: 22px 0;">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 400;">Dá para jogar de graça?<span aria-hidden="true" style="color: #FFC21A;">+</span></summary>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: rgba(244,239,227,0.78);">Sim. Todas as mesas têm modo gratuito, com partidas ranqueadas e ligas semanais.</p>
+    </details>
+    <details style="border-top: 1px solid rgba(244,239,227,0.15); padding: 22px 0;">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 400;">Quais jogos estão disponíveis?<span aria-hidden="true" style="color: #FFC21A;">+</span></summary>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: rgba(244,239,227,0.78);">Sinuca, bilhar, xadrez e damas desde o lançamento. Poker, gamão e dominó chegam nas próximas temporadas.</p>
+    </details>
+    <details style="border-top: 1px solid rgba(244,239,227,0.15); border-bottom: 1px solid rgba(244,239,227,0.15); padding: 22px 0;">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 20px; font-weight: 400;">Preciso ter 18 anos?<span aria-hidden="true" style="color: #FFC21A;">+</span></summary>
+      <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: rgba(244,239,227,0.78);">Para torneios pagos, sim, com verificação de identidade. As regras do modo gratuito estão nos Termos de uso.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="criar-conta" style="position: relative; overflow: hidden; margin: 16px; border-radius: 36px;">
+  <img src="img/foto-domino.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(6,20,15,0.78);"></div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 120px 24px; text-align: center;">
+    <h2 style="margin: 0; font-weight: 250; font-size: 64px; line-height: 1.02; letter-spacing: -0.04em;">Bora uma partida?</h2>
+    <p style="margin: 18px auto 0; max-width: 520px; font-size: 19px; line-height: 1.55; font-weight: 300; color: rgba(244,239,227,0.88);">Crie sua conta grátis e encontre um rival do seu nível em segundos.</p>
+    <a href="#criar-conta" style="display: inline-flex; align-items: center; min-height: 60px; margin-top: 32px; padding: 0 36px; border-radius: 999px; background: #FFC21A; color: #141414; text-decoration: none; font-size: 18px; font-weight: 700;" data-jogo>Criar conta grátis</a>
+    <p style="margin: 22px 0 0; font-size: 20px; font-weight: 500; color: #FFC21A;">Quem joga melhor, vence.</p>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer style="background: #08241C; margin: 0 16px 16px; border-radius: 36px; border: 1px solid rgba(201,162,75,0.35);">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 36px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
+      <div style="flex: 1 1 260px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M72.78 20.84 A37 37 0 1 0 87 50" fill="none" stroke="#F4EFE3" stroke-width="14"></path><circle cx="63" cy="50" r="11" fill="#C9A24B"></circle><circle cx="59.6" cy="46.4" r="3" fill="#F4EFE3" fill-opacity="0.85"></circle></svg>
+          <span style="display: flex; flex-direction: column; line-height: 1;"><span style="font-stretch: 125%; font-weight: 800; font-size: 28px; letter-spacing: -0.02em;">GINGA</span><span style="font-stretch: 125%; font-weight: 600; font-size: 7px; letter-spacing: 0.62em; color: #C9A24B; margin-top: 5px;">GAMES</span></span>
+        </div>
+        <p style="margin: 18px 0 0; max-width: 280px; font-size: 15px; line-height: 1.6; color: rgba(244,239,227,0.7);">Feito no Brasil, jogado no mundo.</p>
+      </div>
+      <nav aria-label="Jogos no rodapé" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
+        <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A24B; margin-bottom: 6px;">Jogos</span>
+        <a href="#jogos" style="color: rgba(244,239,227,0.82); text-decoration: none;">Sinuca e bilhar</a>
+        <a href="#jogos" style="color: rgba(244,239,227,0.82); text-decoration: none;">Xadrez e damas</a>
+        <a href="#jogos" style="color: rgba(244,239,227,0.82); text-decoration: none;">Poker, gamão e dominó</a>
+        <a href="#torneios" style="color: rgba(244,239,227,0.82); text-decoration: none;">Torneios</a>
+      </nav>
+      <nav aria-label="Ginga no rodapé" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
+        <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A24B; margin-bottom: 6px;">Ginga</span>
+        <a href="#sobre" style="color: rgba(244,239,227,0.82); text-decoration: none;">Sobre nós</a>
+        <a href="#jogo-justo" style="color: rgba(244,239,227,0.82); text-decoration: none;">Jogo justo</a>
+        <a href="#contato" style="color: rgba(244,239,227,0.82); text-decoration: none;">Contato</a>
+      </nav>
+      <nav aria-label="Ajuda no rodapé" style="display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
+        <span style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #C9A24B; margin-bottom: 6px;">Ajuda</span>
+        <a href="#duvidas" style="color: rgba(244,239,227,0.82); text-decoration: none;">Central de ajuda</a>
+        <a href="#jogo-responsavel" style="color: rgba(244,239,227,0.82); text-decoration: none;">Jogo responsável</a>
+        <a href="#termos" style="color: rgba(244,239,227,0.82); text-decoration: none;">Termos de uso</a>
+        <a href="#privacidade" style="color: rgba(244,239,227,0.82); text-decoration: none;">Privacidade</a>
+      </nav>
+    </div>
+    <div style="margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(244,239,227,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 13px; color: rgba(244,239,227,0.68);">
+      <span style="display: flex; align-items: center; gap: 10px;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(244,239,227,0.5); font-size: 11px; font-weight: 700; color: #F4EFE3;">18+</span>Torneios pagos só para maiores de 18. Jogue com responsabilidade.</span>
+    </div>
+    <div style="margin-top: 20px; border-radius: 18px; background: radial-gradient(90% 220% at 0% 0%, rgba(201,162,75,0.22) 0%, transparent 55%), linear-gradient(100deg, #1A5E48 0%, #114434 45%, #0A2B22 100%); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; color: #F4EFE3;">
+      <div style="display: flex; align-items: center; gap: 14px; flex: 1 1 420px; min-width: 0;">
+        <svg viewBox="0 0 100 100" width="28" height="28" role="img" aria-label="Símbolo Ginga" style="flex: none;"><path d="M72.78 20.84 A37 37 0 1 0 87 50" fill="none" stroke="#F4EFE3" stroke-width="14"></path><circle cx="63" cy="50" r="11" fill="#C9A24B"></circle><circle cx="59.6" cy="46.4" r="3" fill="#F4EFE3" fill-opacity="0.85"></circle></svg>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.5;">Copyright © 2026 Ginga Games.<br><strong style="font-weight: 700; color: #FFC21A;">Todos os direitos reservados.</strong> <span style="color: rgba(244,239,227,0.8);">Ginga Games é uma empresa do grupo Stack.</span></p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A24B;">Desenvolvido por</span>
+        <img src="img/stack-branco.png" alt="Stack" style="display: block; height: 17px; width: auto; filter: brightness(0) invert(1);">
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
+document.querySelectorAll('.filtro').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+document.querySelectorAll('article[data-status]').forEach(a=>{a.style.display=(f==='todos'||a.dataset.status===f)?'':'none';});}));
+
+let cur=0,timer;const bg=[...document.querySelectorAll('.hbg')],tx=[...document.querySelectorAll('.htx')],dt=[...document.querySelectorAll('.hdot')];
+function show(i){cur=(i+4)%4;bg.forEach((e,k)=>{const on=k===cur;e.style.opacity=on?1:0;e.setAttribute('aria-hidden',!on);e.querySelector('img').style.transform='scale('+(on?1:1.06)+')';});
+tx.forEach((e,k)=>{const on=k===cur;e.style.opacity=on?1:0;e.style.transform='translateY('+(on?0:14)+'px)';e.style.visibility=on?'visible':'hidden';e.setAttribute('aria-hidden',!on);e.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1);});
+dt.forEach((e,k)=>{const on=k===cur;e.setAttribute('aria-current',on);const d=e.querySelector('span');d.style.width=on?'32px':'8px';d.style.background=on?'#FFC21A':'rgba(244,239,227,0.5)';});}
+function start(){clearInterval(timer);timer=setInterval(()=>show(cur+1),6500);}
+document.getElementById('hprev').onclick=()=>{show(cur-1);start();};document.getElementById('hnext').onclick=()=>{show(cur+1);start();};
+dt.forEach(d=>d.onclick=()=>{show(+d.dataset.i);start();});start();
+</script>
+<div class="cta-fixo" id="ctaFixo"><span>Quem joga melhor, vence.</span><a href="#criar-conta" data-jogo>Jogar grátis</a></div>
+<script>
+// Acabamento: entrada em cascata ao rolar, cabeçalho com sombra e botão fixo no celular.
+(() => {
+  document.documentElement.classList.add('js');
+  const alvo = document.querySelectorAll('section h2, section h2 + p, section > div > p:first-child, article, #como-funciona li, #jogo-justo li, details, #destaques a, #app a');
+  let pend = [...alvo];
+  alvo.forEach((el) => {
+    el.classList.add('rv');
+    el.style.setProperty('--i', Math.min([...el.parentElement.children].indexOf(el), 6));
+  });
+  // Checagem pela posição na rolagem (mais previsível que IntersectionObserver em aba em segundo plano).
+  const revelar = () => { pend = pend.filter((el) => (el.getBoundingClientRect().top < innerHeight * 0.92 ? (el.classList.add('in'), false) : true)); };
+  // A cascata só vale na entrada: depois, o atraso sai para não segurar o hover.
+  document.addEventListener('transitionend', (e) => { if (e.target.classList?.contains('in') && e.propertyName === 'opacity') e.target.classList.remove('rv', 'in'); });
+  const header = document.querySelector('header'), cta = document.getElementById('ctaFixo'), hero = document.getElementById('topo'), fim = document.getElementById('criar-conta');
+  const aoRolar = () => {
+    header.classList.toggle('rolou', scrollY > 40);
+    if (pend.length) revelar();
+    cta.classList.toggle('on', scrollY > hero.offsetHeight * 0.8 && fim.getBoundingClientRect().top > innerHeight);
+  };
+  addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+})();
+</script>
+<script type="module">
+// Funil de cadastro: abre só quando o visitante clica em um botão de entrada.
+// funnel.js é cópia de ~/ginga-poker/dev/funnel.js; ao mudar o funil lá, copiar de novo para cá.
+import { needsOnboarding, openFunnel } from './funnel.js';
+const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+const JOGO_URL = local ? 'http://localhost:4600/' : ''; // PREENCHER: endereço do jogo em produção
+const irParaOJogo = () => {
+  if (!JOGO_URL) return;
+  const u = new URL(JOGO_URL);
+  u.searchParams.set('name', localStorage.getItem('ginga-name') || '');
+  u.searchParams.set('conta', 'ok');
+  location.href = u;
+};
+const cadastro = async () => { if (await openFunnel()) irParaOJogo(); };
+// Botões de entrada: com conta, vão ao jogo; sem conta, abrem o funil aqui mesmo.
+document.querySelectorAll('[data-jogo]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  needsOnboarding() ? cadastro() : irParaOJogo();
+}));
+// Cópia do site da Stack: a janela de cadastro não abre sozinha ao carregar.
+</script>
+</body>
+</html>
